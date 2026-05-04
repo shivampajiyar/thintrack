@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ThinTrack — Virtual Bluetooth Sticker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1 class="title">ThinTrack — Virtual Bluetooth Sticker</h1>
+        <p class="subtitle">A browser-only simulation of an ultra-thin Bluetooth sticker and a phone app reaction.</p>
+      </header>
+
+      <section class="panels">
+        <aside class="panel sim-panel" aria-labelledby="sim-title">
+          <div class="panel-head">
+            <h2 id="sim-title">Hardware Simulation</h2>
+            <div class="controls" role="toolbar" aria-label="Simulation controls">
+              <button id="btn-near" class="sim-btn" data-action="near">Sticker is NEAR phone</button>
+              <button id="btn-far" class="sim-btn" data-action="far">Sticker is GETTING FAR</button>
+              <button id="btn-out" class="sim-btn" data-action="out">Sticker is OUT OF RANGE</button>
+            </div>
+          </div>
+
+          <div class="room" id="room">
+            <div class="phone-figure" aria-hidden="true">
+              <div class="phone-screen"></div>
+              <div class="phone-notch"></div>
+            </div>
+
+            <div id="sticker" class="sticker" role="img" aria-label="ThinTrack sticker">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="url(#g)" />
+                <defs>
+                  <linearGradient id="g" x1="0" x2="1">
+                    <stop offset="0" stop-color="#7DD3FC"/>
+                    <stop offset="1" stop-color="#60A5FA"/>
+                  </linearGradient>
+                </defs>
+                <path d="M12 8v5l3 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="proximity-badge" id="proximity-badge">Connected</div>
+
+            <div class="room-labels">
+              <div class="rssi">RSSI: <span id="rssi-value">-52</span> dBm</div>
+              <div class="distance">Distance: <span id="distance-label">~1–2 m</span></div>
+            </div>
+          </div>
+        </aside>
+
+        <aside class="panel phone-panel" aria-labelledby="phone-title">
+          <div class="panel-head">
+            <h2 id="phone-title">Phone App</h2>
+          </div>
+
+          <div class="phone-shell" aria-hidden="false">
+            <div class="camera-island" aria-hidden="true">
+              <div class="cam-dot"></div>
+              <div class="cam-dot"></div>
+            </div>
+
+            <div class="phone-screen-inner">
+              <div class="phone-ui">
+                    <div class="phone-top">
+                      <div class="device-name" id="device-name">ThinTrack — Water Bottle</div>
+                      <button id="phone-notif-bell" class="phone-notif-bell" aria-label="Notifications">🔔 <span id="phone-notif-count" class="notif-count hidden">0</span></button>
+                    </div>
+
+                    <!-- phone internal notifications list (hidden by default) -->
+                    <div id="phone-notif-list" class="phone-notif-list hidden" aria-hidden="true"></div>
+
+                <div class="signal-area">
+                  <div class="signal-bar-outer" aria-hidden="true">
+                    <div id="signal-bar" class="signal-bar"></div>
+                  </div>
+                  <div id="signal-desc" class="signal-desc">Strong signal — item nearby</div>
+                  <div class="signal-meta">
+                    <div class="meta-item">RSSI: <strong id="meta-rssi">-52 dBm</strong></div>
+                    <div class="meta-item">Distance: <strong id="meta-distance">~1–2 m</strong></div>
+                  </div>
+                </div>
+
+                <div id="alert-banner" class="alert-banner hidden" role="alert" aria-live="assertive">
+                  <div class="alert-body">
+                    <strong>Item left behind</strong>
+                    <p>ThinTrack is out of range — last known position shown.</p>
+                  </div>
+                  <div class="alert-actions">
+                    <button id="open-map" class="small-btn">Open Map</button>
+                    <button id="dismiss" class="small-btn muted">Dismiss</button>
+                  </div>
+                </div>
+
+                <div class="phone-footer">
+                  <small class="hint">Tip: Use the left controls or press 1/2/3 to simulate states.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="app-footer">
+        <small>Made for CS50 — ThinTrack simulation (pure HTML, CSS, JS)</small>
+      </footer>
+    </main>
+
+    <!-- Removed global notification panel and toast container; notifications appear inside the phone UI -->
+
+    <script src="script.js"></script>
+  </body>
+</html>

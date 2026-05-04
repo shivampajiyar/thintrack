@@ -1,0 +1,200 @@
+/* style.css
+	 ThinTrack — dark-mode UI
+	 Clean, modern, and CS50-friendly styling.
+*/
+
+:root{
+	--bg: #0b1020;
+	--panel: #0f1724;
+	--muted: #9aa7bf;
+	--glass: rgba(255,255,255,0.03);
+	--card-radius: 14px;
+	--soft-shadow: 0 6px 18px rgba(2,6,23,0.6);
+	--transition: 300ms cubic-bezier(.2,.9,.25,1);
+	--accent-green-start: #34d399;
+	--accent-green-end: #059669;
+	--accent-amber-start: #fbbf24;
+	--accent-amber-end: #f97316;
+	--accent-red-start: #ef4444;
+	--accent-red-end: #f43f5e;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+	margin:0;
+	background: radial-gradient(1200px 500px at 10% 10%, rgba(80,120,200,0.06), transparent 10%),
+							linear-gradient(180deg,#061026 0%, #071127 50%, #0b1320 100%);
+	color:#e6eef8;
+	font-size:16px;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	padding:28px;
+}
+
+.app{ max-width:1100px; margin:0 auto; }
+.app-header{ display:flex; align-items:baseline; gap:18px; margin-bottom:18px; }
+.title{ margin:0; font-size:20px; letter-spacing:0.2px; }
+.subtitle{ margin:0; color:var(--muted); font-size:13px; }
+
+.hidden{ display:none !important; }
+
+/* phone-scoped notifications */
+.phone-notif-bell{ background:transparent; border:none; color:var(--muted); font-size:14px; cursor:pointer; position:relative; margin-left:8px }
+.phone-notif-bell .notif-count{ position:absolute; top:-6px; right:-6px; background:#ef4444; color:white; font-size:11px; padding:2px 6px; border-radius:999px; box-shadow:0 6px 12px rgba(0,0,0,0.4); }
+.phone-notif-list{ position:absolute; right:14px; top:54px; width:260px; max-height:280px; overflow:auto; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:10px; padding:8px; border:1px solid rgba(255,255,255,0.03); box-shadow:0 14px 40px rgba(2,6,23,0.6); z-index:40 }
+.phone-notif-list .notif-item{ background:rgba(255,255,255,0.012); padding:8px; border-radius:8px; margin-bottom:8px }
+.phone-toast-container{ position:absolute; right:18px; bottom:20px; display:flex; flex-direction:column; gap:10px; z-index:50 }
+.phone-toast{ background:linear-gradient(90deg,#1f2937,#0b1320); color:#e6eef8; padding:10px 12px; border-radius:8px; box-shadow:0 8px 26px rgba(2,6,23,0.5); border:1px solid rgba(255,255,255,0.03); min-width:200px; }
+@keyframes toast-in{ from{ transform:translateY(8px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+/* Panels */
+.panels{ display:flex; gap:18px; align-items:flex-start; }
+.panel{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius: var(--card-radius); box-shadow: var(--soft-shadow); padding:18px; flex:1; min-width:320px; transition: box-shadow var(--transition); }
+.panel-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.panel h2{ margin:0; font-size:15px; color:#e9f4ff; }
+
+/* Simulation panel specifics */
+.sim-panel .controls{ display:flex; gap:8px; }
+.sim-btn{ background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); color:var(--muted); padding:8px 12px; border-radius:10px; cursor:pointer; font-size:13px; transition: transform 160ms ease, background var(--transition); }
+.sim-btn:active{ transform:translateY(1px) }
+.sim-btn:hover{ color:#fff; background:rgba(255,255,255,0.02); }
+
+/* The room */
+.room{ position:relative; height:300px; border-radius:12px; margin-top:12px; background: linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.008)); border:1px solid rgba(255,255,255,0.02); overflow:hidden; padding:16px; display:flex; align-items:center; }
+
+/* Phone figure (left) */
+.phone-figure{ position:absolute; left:20px; top:50%; transform:translateY(-50%); width:92px; height:160px; background: linear-gradient(180deg, #0b1220, #071226); border-radius:18px; box-shadow: 0 8px 20px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02); display:flex; align-items:center; justify-content:center; }
+.phone-screen{ width:76px; height:136px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; }
+.phone-notch{ position:absolute; top:8px; width:40px; height:4px; border-radius:2px; background:rgba(255,255,255,0.03); }
+
+/* Sticker circle — will be moved by JS (left %). */
+.sticker{ position:absolute; top:50%; left:36%; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:999px; display:flex; align-items:center; justify-content:center; transition: left var(--transition), top var(--transition), transform var(--transition), box-shadow var(--transition); box-shadow: 0 8px 18px rgba(6,45,74,0.38); }
+
+/* Room labels */
+.room-labels{ position:absolute; bottom:12px; left:18px; color:var(--muted); font-size:13px; display:flex; gap:14px; }
+
+.proximity-badge{
+	position:absolute;
+	left:50%;
+	top:66%;
+	transform:translateX(-50%);
+	background:linear-gradient(90deg,#60a5fa,#34d399);
+	color:white;
+	padding:8px 12px;
+	border-radius:999px;
+	font-weight:600;
+	box-shadow:0 8px 20px rgba(6,45,74,0.35);
+	transition: background var(--transition), transform 240ms ease;
+}
+
+/* Phone panel specifics */
+.phone-ui{ padding:18px; border-radius:10px; background: linear-gradient(180deg, rgba(255,255,255,0.008), rgba(255,255,255,0.006)); }
+.phone-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.device-name{ font-weight:600; color:#e9f4ff; }
+.status-chip{ padding:8px 12px; border-radius:999px; font-size:13px; color:#071226; background:linear-gradient(180deg,#d1fae5,#bbf7d0); transition: background var(--transition), color var(--transition); }
+
+/* status colors */
+.status-chip.connected{ background:linear-gradient(90deg,var(--accent-green-start),var(--accent-green-end)); color:white; box-shadow:0 6px 14px rgba(52,211,153,0.08); }
+.status-chip.weakening{ background:linear-gradient(90deg,var(--accent-amber-start),var(--accent-amber-end)); color:white; }
+.status-chip.left{ background:linear-gradient(90deg,var(--accent-red-start),var(--accent-red-end)); color:white; }
+
+/* signal bar */
+.signal-area{ margin-bottom:12px; }
+.signal-bar-outer{ width:100%; height:18px; background:rgba(255,255,255,0.03); border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,0.02); }
+.signal-bar{ height:100%; width:60%; background:linear-gradient(90deg,var(--accent-green-start),var(--accent-green-end)); transition: width var(--transition), background var(--transition); }
+.signal-desc{ margin-top:8px; color:var(--muted); font-size:13px; margin-bottom:8px; }
+.signal-meta{ display:flex; gap:18px; color:var(--muted); font-size:13px; }
+
+/* alert banner */
+.alert-banner{ margin-top:12px; display:flex; align-items:center; gap:12px; padding:12px; border-radius:12px; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); }
+.alert-banner.hidden{ display:none; }
+.alert-body strong{ display:block; color:#ffd6d6; margin-bottom:6px; }
+.alert-body p{ margin:0; color:var(--muted); font-size:13px; }
+.alert-actions{ margin-left:auto; display:flex; gap:8px; }
+.small-btn{ padding:8px 12px; border-radius:999px; background:linear-gradient(90deg,#3b82f6,#6366f1); color:white; border:none; cursor:pointer; font-size:13px; }
+.small-btn.muted{ background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--muted); }
+
+/* footer */
+.app-footer{ margin-top:14px; color:var(--muted); font-size:13px; text-align:center; }
+
+/* State-specific illustration tweaks via classes on body for nice transitions */
+body.state-near .sticker{ left:36%; top:50%; transform:translate(-50%,-50%) scale(1); }
+body.state-far  .sticker{ left:62%; top:46%; transform:translate(-50%,-50%) scale(0.95); filter:brightness(.98); }
+body.state-out  .sticker{ left:86%; top:44%; transform:translate(-50%,-50%) scale(0.9); filter:grayscale(.1) saturate(.8); opacity:0.84; }
+
+/* Responsive */
+@media (max-width:880px){
+	.panels{ flex-direction:column; }
+	.phone-figure{ left:12px; transform:translateY(-50%); }
+	.sticker{ left:48%;}
+}
+
+/* Details panel */
+.details-panel{ display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; }
+.details-ui{ padding:6px 2px; display:flex; flex-direction:column; gap:12px; }
+.detail-row{ display:flex; justify-content:space-between; align-items:center; padding:10px 6px; border-radius:10px; background:rgba(255,255,255,0.01); }
+.detail-row .label{ color:var(--muted); font-size:13px }
+.detail-row .value{ color:#e9f4ff; font-weight:600 }
+.mini-bar-outer{ width:100%; height:8px; background:rgba(255,255,255,0.03); border-radius:6px; margin-top:8px; overflow:hidden }
+.mini-bar{ height:100%; width:60%; background:linear-gradient(90deg,#34d399,#059669); transition: width var(--transition), background var(--transition); }
+.detail-actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:6px }
+
+/* adjust layout for three-up */
+.panels.three-up{ display:grid; grid-template-columns: 1fr 360px 380px; gap:18px; align-items:start }
+@media (max-width:1100px){ .panels.three-up{ grid-template-columns:1fr 1fr; } .phone-panel{ order:3 } .details-panel{ order:2 } }
+
+/* Phone shell mockup (large modern phone screen) */
+.phone-shell{
+	width: 320px;
+	height: 700px;
+	margin: 0 auto;
+	border-radius: 48px;
+	padding: 12px;
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+	box-shadow: 0 30px 80px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+	border: 1px solid rgba(255,255,255,0.03);
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.phone-screen-inner{
+	width: 100%;
+	height: 100%;
+	border-radius: 36px;
+	overflow: hidden;
+	background: linear-gradient(180deg,#020617 0%, #061026 100%);
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+	box-shadow: inset 0 6px 18px rgba(0,0,0,0.6);
+}
+
+/* camera island */
+.camera-island{
+	position: absolute;
+	right: 26px;
+	top: 18px;
+	display:flex;
+	gap:6px;
+	align-items:center;
+	padding:6px 10px;
+	border-radius:20px;
+	background: rgba(0,0,0,0.18);
+	backdrop-filter: blur(4px);
+	border: 1px solid rgba(255,255,255,0.03);
+}
+.camera-island .cam-dot{ width:8px; height:8px; background:rgba(255,255,255,0.9); border-radius:50%; box-shadow: 0 1px 2px rgba(0,0,0,0.6); }
+
+/* ensure phone panel keeps layout, make inner content scroll if small */
+.phone-shell .phone-ui{ width:100%; height:100%; display:flex; flex-direction:column; justify-content:flex-start; overflow:auto; }
+
+/* reduce panel padding so shell fits */
+.phone-panel{ display:flex; justify-content:center; align-items:flex-start; }
+
+@media (max-width:1100px){
+	.phone-shell{ width:260px; height:560px; }
+}
